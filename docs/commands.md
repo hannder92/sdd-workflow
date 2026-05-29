@@ -14,9 +14,58 @@ Commands designed for AI coding agents (Claude Code, Cursor, Copilot). Each comm
 | `/sdd.plan` | `[--resume] [--force]` | `2-plan.md` + assumptions | Spec approved |
 | `/sdt.test-plan` | `[--bdd] [--resume]` | `3-test-plan.md` + challenge log | Plan approved |
 | `/sdd.tasks` | `[--resume] [--force]` | `4-tasks.md` + risk scores | Test plan approved |
-| `/sdd.implement` | `<T-NNN \| next> [--all \| --batch N]` | Code + tests | Per task |
 | `/sdd.verify` | `[--quick] [--ac <AC-N.M>]` | AC-by-AC report | All tasks done |
 | `/sdd.review` | `[--pr <url>] [--ci <url>]` | `6-review.md` | Before merge |
+
+## `/sdd-implement` — task execution
+
+The command itself defines scope — **no interactive mode question**.
+
+| Invocation | Scope | Auto-continue |
+|------------|-------|---------------|
+| `/sdd-implement` | All pending tasks (deps-respecting) | Yes |
+| `/sdd-implement task T-001` | Single task | No |
+| `/sdd-implement phase N` | Pending tasks in `## Phase N` of `4-tasks.md` | Yes |
+| `/sdd-implement --layer N` | Pending tasks with layer order ≤ N | Yes |
+| `/sdd-implement --resume` | Saved `implement_session` scope | Yes |
+| `/sdd-implement --next` | One next pending task | No |
+
+Alias: `/sdd-implement T-001` = `/sdd-implement task T-001`.
+
+### Layer order (`--layer N`)
+
+| N | Layers included |
+|---|-----------------|
+| 0 | `cross` |
+| 1 | `cross`, `domain` |
+| 2 | `cross`, `domain`, `app` |
+| 3 | `cross`, `domain`, `app`, `infra` |
+
+### Session persistence
+
+```yaml
+progress:
+  implement_session:
+    scope: all          # all | task | phase | layer | next
+    scope_arg: null     # T-001 | "2" | "3"
+    auto_continue: true
+    last_task: null
+    paused: false
+    pause_reason: null
+```
+
+- `/sdd-implement --resume` continues the saved scope without re-prompting
+- Between auto-continued tasks: one-line progress only — never ask to re-invoke
+- **Pause** on M-size impl, drift, or test failure → then `--resume`
+
+### Lazy loading (per task)
+
+1. `_state.yaml` → target task id
+2. Grep `### T-NNN` in `4-tasks.md`
+3. For test/impl: grep TC-IDs in `3-test-plan.md`
+4. `constitution.md` (session cache)
+
+Target: ~500 tokens per task vs ~18,000 without lazy loading.
 
 ## Support Commands
 
@@ -44,27 +93,8 @@ For XS/S features in solo mode, runs the full pipeline:
 start → constitution → specify → plan → test-plan → tasks → implement → verify → review
 ```
 
+Implement step defaults to `/sdd-implement` (all pending, auto-continue).
+
 Use `--auto-approve` to skip interactive sign-offs (solo mode only).
 
 **Do NOT use on M/L features** — context overflow risk. Use phased commands instead.
-
-## Implement Modes
-
-| Invocation | Behavior |
-|------------|----------|
-| `/sdd.implement next` | Asks mode (single/batch/range/auto-S) |
-| `/sdd.implement T-NNN` | Specific task, single mode |
-| `/sdd.implement next --all` | All pending; pauses on M-size |
-| `/sdd.implement next --batch N` | Next N tasks |
-| `/sdd.implement next --range T-NNN T-MMM` | Specific range |
-
-## Lazy Loading (Implement)
-
-Per task, load only:
-
-1. `_state.yaml` (~30 lines) → get `progress.next_pending`
-2. Grep `### T-NNN` block in `4-tasks.md` (~30 lines)
-3. For test/impl: grep TC-IDs in `3-test-plan.md`
-4. `constitution.md`: session cache
-
-Target: ~500 tokens per task vs ~18,000 without lazy loading.

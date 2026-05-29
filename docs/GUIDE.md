@@ -88,7 +88,7 @@ Output: traceability matrix covering 100% of ACs + spec challenge log.
 
 ### Phase 4 — Tasks + Risk Scoring
 
-Ordered, test-first task list.
+Ordered, test-first task list grouped in `## Phase N — <title>` sections.
 
 Each `impl` task gets `risk: H | M | L`. Order: H → M → L within parallel groups.
 
@@ -105,6 +105,23 @@ GREEN → minimum code to pass
 REFACTOR → clean up, tests still green
 GATES → lint + coverage delta ≥ 0
 ```
+
+**Command interface** — scope is defined by the invocation, no interactive prompts:
+
+| Command | Behavior |
+|---------|----------|
+| `/sdd-implement` | All pending tasks; auto-continue |
+| `/sdd-implement task T-001` | Single task; stop after |
+| `/sdd-implement phase N` | All pending in `## Phase N`; auto-continue |
+| `/sdd-implement --layer N` | Pending with layer order ≤ N; auto-continue |
+| `/sdd-implement --resume` | Continue saved session |
+| `/sdd-implement --next` | One next pending task |
+
+Layer order: cross(0) → domain(1) → app(2) → infra(3).
+
+Persist `implement_session` in `_state.yaml`. Between auto-continued tasks: one-line progress only — never re-prompt.
+
+**Pause when:** M-size impl, drift, test failure → then `/sdd-implement --resume`.
 
 **Non-negotiable:**
 - NEVER write production code without a failing test first

@@ -32,5 +32,6 @@ progress:
   tasks_total: 0
   next_pending: null
   last_update: ""
+  implement_session: null
 
 drift: []

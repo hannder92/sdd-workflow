@@ -118,6 +118,7 @@ progress:
   tasks_total: 0
   next_pending: null
   last_update: "ISO-8601"
+  implement_session: null       # set on /sdd-implement; see Implement command interface
 
 drift: []    # overwritten each sdd-check run (not append)
 ```
@@ -126,8 +127,9 @@ drift: []    # overwritten each sdd-check run (not append)
 
 - `ac[]` — `{ id, desc }`
 - `tc[]` — `{ id, covers[], kind: unit|integration|e2e }`
-- `tasks[]` — `{ id, status, type, size, risk?, covers[], deps[] }`
+- `tasks[]` — `{ id, status, type, size, layer?, risk?, covers[], deps[] }`
   - status: `pending | in_progress | done | retired`
+  - layer: `cross | domain | app | infra` (mirror of 4-tasks.md header)
   - risk (impl only): `H | M | L`
 - `adr[]`, `open_questions[]`, `assumptions[]`
 
@@ -277,6 +279,25 @@ Non-negotiable:
 - Never change test to pass — fix production code
 - Never scope beyond current task
 - Never auto-check DoD without evidence
+
+### Implement command interface
+
+| Command | Scope | Auto-continue |
+|---------|-------|---------------|
+| `/sdd-implement` | All pending (deps-respecting) | Yes |
+| `/sdd-implement task T-001` | Single task | No |
+| `/sdd-implement phase N` | Pending in `## Phase N` of `4-tasks.md` | Yes |
+| `/sdd-implement --layer N` | Pending with layer order ≤ N | Yes |
+| `/sdd-implement --resume` | Saved `implement_session` scope | Yes |
+| `/sdd-implement --next` | One next pending task | No |
+
+**Layer order:** cross(0) → domain(1) → app(2) → infra(3). `--layer 2` includes cross, domain, app.
+
+**Session:** persist `progress.implement_session` on start/pause. `--resume` continues without re-prompt. Between auto-continued tasks: one-line progress only — never ask user to re-invoke.
+
+**Pause:** M-size impl, drift, test failure. Then `/sdd-implement --resume`.
+
+Phases in `4-tasks.md` use `## Phase N — <title>` headers (`sdd-tasks` generates them).
 
 ## Commands → skills
 
