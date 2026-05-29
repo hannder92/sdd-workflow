@@ -1,18 +1,20 @@
 # Spec: <Feature Name>
 
 ## Spec version: v1
-## Mode: solo
+## Mode: solo | team
 
 ## Problem
 
+<!-- 2–3 sentences: WHO has the problem, WHAT hurts, WHY it matters. No technology. -->
+
 ## Goals / Non-Goals
 
-- Goal 1:
-- Non-goal:
+- **Goal 1:** <measurable outcome>
+- **Non-goal:** <explicit exclusion — prevents scope creep>
 
 ## Personas
 
-- **<Persona>**:
+- **<Persona>:** <context + motivation in one line>
 
 ## User Stories
 
@@ -22,23 +24,40 @@
 
 #### Acceptance Criteria
 
-- **AC-1.1** Given <state>, when <action>, then <measurable outcome>
+<!-- REQUIRED AC schema — every AC MUST follow this block. No free-form bullets. -->
+
+##### AC-1.1 — <short title>
+
+| Field | Value |
+|-------|-------|
+| **Given** | <precondition the system/user state before action — must be observable or definable> |
+| **When** | <single user or system action> |
+| **Then** | <externally observable outcome — numeric, status code, visible UI state, or error message> |
+| **Negative** | <optional: what must NOT happen> |
+
+<!-- Repeat AC-1.2, AC-1.3 under same US. New US → AC-2.1 -->
 
 ## Edge Cases
 
-- **EC-1**:
+- **EC-1:** <condition> → <expected behavior per AC style>
 
 ## Success Metrics
 
+- <quantifiable: error rate, latency, conversion, score threshold>
+
 ## Out of Scope
+
+- <explicit exclusion>
 
 ## Open Questions
 
-- [ ] OQ-1:
+- [ ] **OQ-1:** <unresolved decision>
 
 ## Clarifications
 
+<!-- Populated by /sdd-clarify. Format: OQ-N → decision -->
+
 ## Sign-off
 
-- [ ] PO / Author — date
+- [ ] Author — date
 - [ ] Tech lead — date  <!-- omit in solo mode -->

@@ -329,3 +329,22 @@ Every command: read `_state.yaml` first; one artifact per phase; end with self-c
 - Scope change: new folder `YYYYMMDD-feature-v2` with `<!-- replaces: slug-v1 -->`
 
 Never silent edits to approved specs.
+
+## Cross-phase contracts
+
+Each phase consumes specific inputs and produces guaranteed outputs for the next phase. **Do not skip fields.**
+
+| From → To | Required handoff |
+|-----------|------------------|
+| specify → plan | Every `AC-N.M` has Given/When/Then table; all AC in `_ids.yaml`; no open OQs |
+| plan → test-plan | Components table `Covers` column lists AC IDs; assumptions in `_ids.yaml` |
+| test-plan → tasks | Traceability matrix 100% AC; challenge log complete; TC IDs in `_ids.yaml` |
+| tasks → implement | Every `impl` has `test` in deps; task block cites `Covers: AC-*, TC-*` |
+| implement → verify | All tasks `done`; tests green; T-LAST passed |
+| verify → review | Verify table with AUTO/MANUAL/DEFERRED per AC |
+
+If handoff incomplete, **do not sign off** — fix upstream artifact first.
+
+## Command syntax
+
+Use **slash** form consistently: `/sdd-specify`, `/sdd-implement`, `/sdt-test-plan` (not dot notation).
