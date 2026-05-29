@@ -69,14 +69,13 @@ echo "20260529-my-feature" > specs/.active
 
 ### 3. Follow the phases
 
-1. Write `1-spec.md` (WHAT — no technology)
-2. Write `2-plan.md` (HOW — architecture + ADRs)
-3. Write `3-test-plan.md` (test strategy + spec challenge)
-4. Write `4-tasks.md` (ordered, test-first task list)
-5. Implement with TDD (RED → GREEN → REFACTOR)
-6. Verify AC-by-AC, then review before merge
+1. Write `1-spec.md` — every AC uses Given/When/Then table (see [templates/1-spec.md](templates/1-spec.md))
+2. Run `/sdd-check --strict` before spec sign-off
+3. Write `2-plan.md` → `3-test-plan.md` → `4-tasks.md` (Phase 1–4 sections)
+4. `/sdd-implement` (or `phase N` / `--next` / `--resume`)
+5. `/sdd-verify` → `/sdd-review` → merge
 
-See [docs/GUIDE.md](docs/GUIDE.md) for the full methodology.
+See [docs/QUICKSTART.md](docs/QUICKSTART.md) for the one-page cheat sheet.
 
 ---
 
@@ -167,21 +166,48 @@ See [examples/README.md](examples/README.md) for more details.
 
 ## AI Agent Integration
 
-SDD+SDT is designed to work with AI coding agents (Claude, Cursor, Copilot). Each phase maps to a skill/command:
+SDD+SDT works with AI coding agents (Claude, Cursor, Copilot). Use **slash notation** consistently.
+
+### Entry points
+
+| Situation | Command |
+|-----------|---------|
+| Standard feature | `/sdd-start` → phased skills + sign-offs |
+| XS/S quick bootstrap | `/sdd-fast` → `/sdd-signoff spec` → `/sdd-plan` |
+| XS/S end-to-end (solo) | `/sdd-go` or `/sdd-go --auto-approve` |
+| Resume implementation | `/sdd-implement --resume` |
+
+### Phase commands
 
 | Command | Phase | Output |
 |---------|-------|--------|
-| `/sdd.constitution` | 0 | `constitution.md` |
-| `/sdd.specify` | 1 | `1-spec.md` |
-| `/sdd.plan` | 2 | `2-plan.md` |
-| `/sdt.test-plan` | 3 | `3-test-plan.md` |
-| `/sdd.tasks` | 4 | `4-tasks.md` |
-| `/sdd.implement` | 5 | Code + tests (TDD) |
-| `/sdd.verify` | 5.5 | AC verification report |
-| `/sdd.review` | 6 | `6-review.md` |
-| `/sdd-go` | All | End-to-end for XS/S features |
+| `/sdd-constitution` | 0 | `constitution.md` |
+| `/sdd-specify` | 1 | `1-spec.md` (Given/When/Then AC tables) |
+| `/sdd-clarify` | 1.5 | Q&A → spec |
+| `/sdd-plan` | 2 | `2-plan.md` |
+| `/sdt-test-plan` | 3 | `3-test-plan.md` |
+| `/sdd-tasks` | 4 | `4-tasks.md` (4 standard phases) |
+| `/sdd-verify` | 5.5 | AC verification report |
+| `/sdd-review` | 6 | `6-review.md` |
+| `/sdd-check --strict` | any | Consistency + spec-lint |
+| `/sdd-signoff <phase>` | any | Updates `_state.yaml` |
 
-Agent skills implementing these commands are available separately. This repo provides the **methodology, templates, and conventions**.
+### `/sdd-implement` scopes
+
+| Command | Behavior |
+|---------|----------|
+| `/sdd-implement` | All pending tasks; auto-continue |
+| `/sdd-implement task T-001` | Single task |
+| `/sdd-implement phase N` | Phase N (1=Setup, 2=Tests, 3=Impl, 4=Regression) |
+| `/sdd-implement --layer N` | Tasks with layer order ≤ N |
+| `/sdd-implement --next` | One next pending task |
+| `/sdd-implement --resume` | Continue saved session |
+
+Layer order: cross(0) → domain(1) → app(2) → infra(3).
+
+Full reference: [docs/commands.md](docs/commands.md) · Cheat sheet: [docs/QUICKSTART.md](docs/QUICKSTART.md)
+
+Agent skills live in `~/.agents/skills/`. This repo provides the **methodology, templates, and conventions**.
 
 ---
 
@@ -212,4 +238,4 @@ Building production systems with AI-assisted Spec-Driven Development.
 
 MIT — see [LICENSE](LICENSE).
 
-Based on [github/spec-kit](https://github.com/github/spec-kit) · SDD+SDT v2 · 2026
+Based on [github/spec-kit](https://github.com/github/spec-kit) · SDD+SDT v2.1 · 2026
