@@ -157,6 +157,7 @@ See [examples/README.md](examples/README.md) for more details.
 
 | Document | Description |
 |----------|-------------|
+| **[docs/QUICKSTART.md](docs/QUICKSTART.md)** | **One-page cheat sheet — start here** |
 | [docs/GUIDE.md](docs/GUIDE.md) | Full methodology guide (phases, gates, anti-patterns) |
 | [docs/conventions.md](docs/conventions.md) | Canonical conventions (IDs, formats, state files) |
 | [docs/commands.md](docs/commands.md) | Command reference for AI agent skills |

@@ -48,11 +48,19 @@ Amendments require version bump + impact analysis. See `templates/constitution.m
 
 ### Phase 1 — Specify (WHAT)
 
-Define the problem and expected behavior **without technology**.
+Define behavior **without technology**. Every AC **must** use the table schema:
 
-**Must contain:** problem, personas, user stories (US-N), acceptance criteria (AC-N.M), edge cases, success metrics, out-of-scope, open questions.
+```markdown
+##### AC-1.1 — Title
+| **Given** | ... |
+| **When** | ... |
+| **Then** | ... |  ← externally observable only
+| **Negative** | ... |
+```
 
-**Must NOT contain:** stack, frameworks, endpoints, DB schemas, algorithms.
+Validate with `/sdd-check --strict` before sign-off. Score ≥85 required.
+
+If open questions exist → set `phase.current: 1.5` and run `/sdd-clarify`.
 
 **Spec Completeness Score** (required before sign-off):
 
@@ -88,14 +96,16 @@ Output: traceability matrix covering 100% of ACs + spec challenge log.
 
 ### Phase 4 — Tasks + Risk Scoring
 
-Ordered, test-first task list grouped in `## Phase N — <title>` sections.
+Four **standard** sections (required):
+
+| Phase | Title | Content |
+|-------|-------|---------|
+| 1 | Setup | Scaffolding, empty test stubs |
+| 2 | Tests | RED tests for all ACs |
+| 3 | Implementation | GREEN + REFACTOR |
+| 4 | Regression | T-LAST + docs |
 
 Each `impl` task gets `risk: H | M | L`. Order: H → M → L within parallel groups.
-
-Rules:
-- Every `impl` must have a `test` task in deps
-- No task size L (split always)
-- `T-LAST` regression gate required
 
 ### Phase 5 — Implement (TDD)
 
