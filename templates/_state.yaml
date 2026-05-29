@@ -1,0 +1,36 @@
+feature:
+  slug: "YYYYMMDD-feature-slug"
+  name: "Feature Name"
+  branch: "feature/YYYYMMDD-feature-slug"
+  created: "YYYY-MM-DD"
+  mode: solo
+  size_class: S
+
+phase:
+  current: 1
+  name: specify
+  blocked: false
+
+sign_offs:
+  constitution: { approved: false }
+  spec: { approved: false }
+  plan: { approved: false }
+  test_plan: { approved: false }
+  tasks: { approved: false }
+  review: { approved: false }
+
+artifacts:
+  constitution: constitution.md
+  spec: specs/YYYYMMDD-feature-slug/1-spec.md
+  plan: null
+  test_plan: null
+  tasks: null
+  review: null
+
+progress:
+  tasks_done: 0
+  tasks_total: 0
+  next_pending: null
+  last_update: ""
+
+drift: []

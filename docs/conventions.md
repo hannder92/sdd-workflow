@@ -1,0 +1,310 @@
+# SDD+SDT Conventions (Canonical)
+
+> SDD+SDT v2 — 2026-05-20 · [github/spec-kit](https://github.com/github/spec-kit)  
+> When this file conflicts with user-facing guides, **this file wins** for agent behavior.  
+> Adoption detail: [reference.md](./reference.md)
+
+## Principles
+
+1. **Spec = source of truth** — code expresses the spec; spec survives merges.
+2. **Test-first (SDT)** — no production code without a failing test first.
+3. **Traceability** — `AC-N.M` ↔ `TC-*` ↔ `T-NNN`; every test cites AC; every impl task cites IDs.
+4. **Human-in-the-loop** — no phase advance without explicit sign-off.
+5. **No ambiguity** — two interpretations = spec not ready.
+6. **Short iterations** — prefer small features; **>25 ACs = BLOCK** (split feature).
+7. **Explicit feedback loops** — test plan challenges spec; prod feedback updates spec first.
+8. **Measurable methodology** — use `sdd-metrics` after completed features.
+9. **Structured memory in repo** — durable state lives in `specs/` artifacts, not chat; load the minimum per phase (see [Context economy](#context-economy)).
+
+## Phases (numeric `phase.current`)
+
+| `current` | Name | Artifact | Skill |
+|-----------|------|----------|-------|
+| 0 | constitution | `constitution.md` (repo root) | `sdd-constitution` |
+| 1 | specify | `1-spec.md` | `sdd-specify` |
+| 1.5 | clarify | updates `1-spec.md` | `sdd-clarify` |
+| 2 | plan | `2-plan.md` (+ optional `2-*`) | `sdd-plan` |
+| 3 | test-plan | `3-test-plan.md` | `sdt-test-plan` |
+| 4 | tasks | `4-tasks.md` | `sdd-tasks` |
+| 5 | implement | code + tests | `sdd-implement` |
+| 5.5 | verify | verify report (chat or appendix in `6-review.md`) | `sdd-verify` |
+| 6 | review | `6-review.md` | `sdd-review` |
+| 7 | feedback | spec/test diffs | `sdd-feedback` |
+
+**Golden rule:** phase N+1 does not start until phase N is signed off (except clarify when OQs exist).
+
+**Verify → review:** `/sdd-review` requires completed `/sdd-verify` (no separate `sign_offs.verify` in `_state.yaml`).
+
+## Modes
+
+Set `feature.mode` in `_state.yaml`:
+
+| | `solo` | `team` |
+|---|--------|--------|
+| Sign-offs | self checkboxes | distinct approvers |
+| ADRs | optional if obvious | required with ≥2 options |
+| Test plan | inline in tasks for XS/S | separate artifact + sign-off |
+| Post-impl | quick checklist | full `6-review.md` |
+
+## Workspace layout
+
+```text
+Branch:  feature/YYYYMMDD-feature-slug
+Folder:  specs/YYYYMMDD-feature-slug/
+```
+
+```text
+specs/
+├── .active                    # single line: slug
+└── YYYYMMDD-feature-slug/
+    ├── _state.yaml            # hot state ≤50 lines
+    ├── _ids.yaml              # AC / TC / task / ADR / OQ / assumptions
+    ├── _journal.yaml          # append-only events (no `note` field)
+    ├── 1-spec.md
+    ├── 2-plan.md
+    ├── 2-contracts/           # optional
+    ├── 2-data-model.md        # optional
+    ├── 2-research.md          # optional
+    ├── 3-test-plan.md
+    ├── 3-scenarios.feature    # optional BDD
+    ├── 4-tasks.md
+    └── 6-review.md
+```
+
+Templates: `~/.agents/skills/sdd-common/templates/`
+
+## Active feature discovery (first hit wins)
+
+1. `specs/.active` file content (slug)
+2. Git branch `feature/<slug>` → `specs/<slug>/`
+3. Newest `specs/*/` by mtime (fallback only)
+
+## Three state files
+
+### `_state.yaml` (≤50 lines)
+
+```yaml
+feature:
+  slug: "YYYYMMDD-feature-slug"
+  name: "Human Name"
+  branch: "feature/YYYYMMDD-feature-slug"
+  created: "YYYY-MM-DD"
+  mode: solo          # solo | team
+  size_class: S       # XS | S | M | L
+
+phase:
+  current: 1
+  name: specify
+  blocked: false
+
+sign_offs:
+  constitution: { approved: false }
+  spec: { approved: false }
+  plan: { approved: false }
+  test_plan: { approved: false }
+  tasks: { approved: false }
+  review: { approved: false }
+
+artifacts:
+  constitution: constitution.md
+  spec: specs/.../1-spec.md
+  plan: null
+  test_plan: null
+  tasks: null
+  review: null
+
+progress:
+  tasks_done: 0
+  tasks_total: 0
+  next_pending: null
+  last_update: "ISO-8601"
+
+drift: []    # overwritten each sdd-check run (not append)
+```
+
+### `_ids.yaml`
+
+- `ac[]` — `{ id, desc }`
+- `tc[]` — `{ id, covers[], kind: unit|integration|e2e }`
+- `tasks[]` — `{ id, status, type, size, risk?, covers[], deps[] }`
+  - status: `pending | in_progress | done | retired`
+  - risk (impl only): `H | M | L`
+- `adr[]`, `open_questions[]`, `assumptions[]`
+
+Assumption entry:
+
+```yaml
+- id: "A-001"
+  stated_in: plan
+  text: "..."
+  impact_if_wrong: H    # H | M | L
+  verify_by: "..."
+  status: unverified    # unverified | verified | violated
+```
+
+### `_journal.yaml`
+
+Append-only `entries[]` with `at`, `event`, optional `phase`, `by`, `task`, `spec_score`, `count`. **No `note` field** — narrative belongs in commit messages.
+
+Standard events: `feature_initialized`, `feature_size_classified`, `spec_generated`, `spec_regenerated`, `clarify_run`, `plan_generated`, `assumption_register_populated`, `test_plan_generated`, `tasks_generated`, `phase_signed_off`, `force_bypass`, `task_started`, `task_finished`, `task_paused`, `check_run`, `drift_fixed`, `verify_run`, `review_generated`, `feedback_applied`, `assumption_violated`, `constitution_amended`, `metrics_run`
+
+## Feature size classification
+
+| Class | ACs | Tasks | Action |
+|-------|-----|-------|--------|
+| XS | ≤3 | ≤5 | OK; may inline test plan in solo |
+| S | 4–10 | 6–15 | Standard flow |
+| M | 11–25 | 16–35 | Lazy read during implement |
+| L | >25 | >35 | **BLOCK** — propose split; do not create folder |
+
+## Spec completeness score (sign-off spec)
+
+```
+AC_measurability = measurable_ACs / total_ACs * 40
+questions        = resolved_OQs / max(total_OQs, 1) * 25
+story_complete   = complete_US / total_US * 20
+sections         = (goals + metrics + out_of_scope) / 3 * 15
+total = sum  [0-100]
+```
+
+- ≥85: proceed
+- 70–84: WARN, confirm proceed
+- <70: BLOCK unless `--force` with reason in journal (`force_bypass`)
+
+Measurable: error codes, numeric deltas, visible UI — not "works well" / "handles correctly".
+
+## ID formats
+
+- AC: `AC-N.M` · US: `US-N` · EC: `EC-N`
+- TC: `TC-U-NNN` | `TC-I-NNN` | `TC-E-NNN`
+- Task: `T-NNN` (T-LAST = regression gate) · T-REG-* for feedback fixes
+- ADR: `ADR-N` · OQ: `OQ-N` · Assumption: `A-NNN`
+
+Retired IDs keep `status: retired` in `_ids.yaml`.
+
+## Spec challenge (phase 3)
+
+| Class | Action |
+|-------|--------|
+| **SPEC-CHALLENGE** | **Stop** — fix spec/clarify: Given assumes undeclared state; Then not observable; tech belongs in plan |
+| **SPEC-GAP** | Propose new AC/EC (do not stop) |
+| OK | Document "no challenges" in log |
+
+## Risk scoring (impl tasks)
+
+| Risk | Triggers |
+|------|----------|
+| H | external API, new lib, schema migration, auth, novel algorithm |
+| M | complex business logic, multi-AC, new store, cross-layer refactor |
+| L | direct UI, pure function, CRUD on existing store |
+
+Order parallel impl tasks: H → M → L.
+
+## Quality gates (summary)
+
+| Phase | Gate |
+|-------|------|
+| Constitution | Enforceable rules; coverage number; Forbidden non-empty |
+| Spec | No tech; testable AC IDs; no open OQs; score ≥85 |
+| Plan | Every AC has component; ADRs ≥2 options; assumptions populated |
+| Test plan | Matrix 100% AC; challenge log complete |
+| Tasks | impl→test deps; no size L; T-LAST; risk order |
+| Implement | RED→GREEN→REFACTOR; lint; coverage delta ≥0 |
+| Verify | Each AC AUTO/MANUAL/DEFERRED; rollback checked |
+| Review | No RED; assumptions documented |
+| Feedback | Spec diff before code; violated A-NNN marked first |
+
+## Context economy
+
+**Goal:** keep agent bootstrap small; **repo artifacts = memory**, chat = ephemeral.
+
+### Bootstrap (every command)
+
+1. Resolve active slug ([discovery](#active-feature-discovery-first-hit-wins))
+2. Read `_state.yaml` only (≤50 lines)
+3. Load **one** phase artifact or task slice (table below)
+4. Never treat chat history as requirements — if it is not in an approved artifact, it does not exist
+
+### Per-phase load (minimum)
+
+| Phase | Load | Skip unless needed |
+|-------|------|-------------------|
+| specify | brief, `constitution.md` (cache), existing `1-spec.md` | `2-plan.md`, `4-tasks.md`, broad repo scan |
+| plan | `1-spec.md`, `_ids.yaml` (ac, oq) | full `3-test-plan.md`, `4-tasks.md` |
+| test-plan | `1-spec.md`, `2-plan.md` (components/ADRs), `_ids.yaml` ac | `_journal.yaml`, unrelated specs |
+| tasks | AC list from `_ids.yaml` or spec headers, test-plan matrix | full plan prose |
+| implement | see [Implement lazy loading](#implement-lazy-loading) | full `1-spec.md`, full `3-test-plan.md` |
+| verify | `1-spec.md` AC sections, `_ids.yaml`, test output | entire `2-plan.md` |
+| review | artifact paths + targeted grep | whole codebase tree |
+
+### Session handoff (new chat / compacted context)
+
+1. `specs/.active` → `_state.yaml`
+2. If `phase.current` is 5: `progress.next_pending` → grep `### T-NNN` in `4-tasks.md`
+3. For unclear AC: grep `AC-N.M` in `1-spec.md` — not the full file
+4. Do not paste prior-session chat summaries; update `_state.yaml` / `_journal.yaml` instead
+
+### Writes that preserve memory
+
+- After each phase: update `_state.yaml` (`phase`, `sign_offs`, `artifacts`, `progress`)
+- Register IDs in `_ids.yaml` — short `desc` fields are the index for later greps
+- `_journal.yaml`: events only (no narrative essays)
+- Optional repo convention: `specs/<slug>/SESSION.md` (≤30 lines, pointers only — **not** a spec substitute)
+
+### `/sdd-go` (XS/S)
+
+Same economy rules. Between internal phases: write artifact → update `_state` / `_ids` → do **not** re-read entire prior artifacts; use `_ids.yaml` for IDs. Keep `2-plan.md` and `3-test-plan.md` lean for XS/S.
+
+## Implement lazy loading
+
+Per task, load only:
+
+1. `_state.yaml`
+2. `### T-NNN` block in `4-tasks.md`
+3. TC rows in `3-test-plan.md` (grep TC IDs only — not the full file)
+4. `constitution.md` (session cache OK)
+5. Source files listed in the task DoD
+
+Do **not** load `1-spec.md` unless the task AC is ambiguous; then grep the single `AC-N.M` block only.
+
+## TDD (phase 5)
+
+RED → GREEN → REFACTOR → GATES (lint, coverage delta ≥0)
+
+Non-negotiable:
+
+- Never production code without failing test first
+- Never change test to pass — fix production code
+- Never scope beyond current task
+- Never auto-check DoD without evidence
+
+## Commands → skills
+
+| Command | Skill |
+|---------|-------|
+| `/sdd-go` | `sdd-go` |
+| `/sdd-start` | `sdd-start` |
+| `/sdd-constitution` | `sdd-constitution` |
+| `/sdd-specify` | `sdd-specify` |
+| `/sdd-clarify` | `sdd-clarify` |
+| `/sdd-plan` | `sdd-plan` |
+| `/sdt-test-plan` | `sdt-test-plan` |
+| `/sdd-tasks` | `sdd-tasks` |
+| `/sdd-implement` | `sdd-implement` |
+| `/sdd-verify` | `sdd-verify` |
+| `/sdd-review` | `sdd-review` |
+| `/sdd-check` | `sdd-check` |
+| `/sdd-fix-drift` | `sdd-fix-drift` |
+| `/sdd-feedback` | `sdd-feedback` |
+| `/sdd-signoff` | `sdd-signoff` |
+| `/sdd-metrics` | `sdd-metrics` |
+
+Every command: read `_state.yaml` first; one artifact per phase; end with self-check + `Next:`; `--force` → journal `force_bypass`.
+
+## Versioning specs
+
+- Clarification: edit in place + journal
+- Minor AC change: bump `## Spec version: vN+1`, re-sign affected phases
+- Scope change: new folder `YYYYMMDD-feature-v2` with `<!-- replaces: slug-v1 -->`
+
+Never silent edits to approved specs.
