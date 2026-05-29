@@ -31,7 +31,9 @@
 | 6 | review | `6-review.md` | `sdd-review` |
 | 7 | feedback | spec/test diffs | `sdd-feedback` |
 
-**Golden rule:** phase N+1 does not start until phase N is signed off (except clarify when OQs exist).
+**Golden rule:** phase N+1 does not start until phase N is signed off.
+
+**Clarify gate:** if `_ids.yaml` has unresolved `open_questions`, set `phase.current: 1.5` / `phase.name: clarify` and run `/sdd-clarify` before spec sign-off.
 
 **Verify → review:** `/sdd-review` requires completed `/sdd-verify` (no separate `sign_offs.verify` in `_state.yaml`).
 
@@ -206,15 +208,15 @@ Order parallel impl tasks: H → M → L.
 
 | Phase | Gate |
 |-------|------|
-| Constitution | Enforceable rules; coverage number; Forbidden non-empty |
-| Spec | No tech; testable AC IDs; no open OQs; score ≥85 |
-| Plan | Every AC has component; ADRs ≥2 options; assumptions populated |
-| Test plan | Matrix 100% AC; challenge log complete |
-| Tasks | impl→test deps; no size L; T-LAST; risk order |
-| Implement | RED→GREEN→REFACTOR; lint; coverage delta ≥0 |
-| Verify | Each AC AUTO/MANUAL/DEFERRED; rollback checked |
-| Review | No RED; assumptions documented |
-| Feedback | Spec diff before code; violated A-NNN marked first |
+| constitution | Enforceable rules; coverage number; Forbidden non-empty |
+| spec | Score ≥85; spec-lint PASS (`/sdd-check --strict`); no open OQs |
+| plan | Every AC has component; ADRs ≥2 options; assumptions populated |
+| test_plan | Matrix 100% AC; challenge log complete |
+| tasks | Four standard phases; impl→test deps; T-LAST in Phase 4; no L tasks |
+| implement | RED→GREEN→REFACTOR; lint; coverage delta ≥0 |
+| verify | Each AC AUTO/MANUAL/DEFERRED; rollback checked |
+| review | No RED; assumptions documented |
+| feedback | Spec diff before code; violated A-NNN marked first |
 
 ## Context economy
 
