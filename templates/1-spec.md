@@ -16,10 +16,46 @@
 
 - **<Persona>:** <context + motivation in one line>
 
+## User Moments
+
+> From [0-discovery.md](./0-discovery.md). Every user story references at least one `UM-N`.
+
+| ID | When | Question | Horizon | P0 visible |
+|----|------|----------|---------|------------|
+| UM-1 | | | today \| week \| month \| year | |
+
+## UI Intent
+
+> What the user sees — observable in review, no framework names.
+
+| Priority | Content | Hierarchy (label → hero → detail) |
+|----------|---------|-------------------------------------|
+| P0 | | |
+| P1 | | |
+
+**Emotional target:** relief \| clarity \| urgency \| confidence
+
+**Recommended layout:** <!-- Option A/B from discovery + one-line rationale -->
+
+## Feedback Loops
+
+| Loop | States | Closed by |
+|------|--------|-----------|
+| | | |
+
+## Decision Surfaces
+
+> Omit section if feature is read-only input with no comparison.
+
+| Decision | Scenarios | Benefit visible to user |
+|----------|-----------|-------------------------|
+| | | |
+
 ## User Stories
 
 ### US-1: <Title>
 
+**Ref:** UM-1  
 **As a** <persona>, **I want** <action>, **So that** <benefit>.
 
 #### Acceptance Criteria

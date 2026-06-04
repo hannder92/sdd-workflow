@@ -18,7 +18,8 @@ One-page cheat sheet. Canonical behavior: [docs/conventions.md](./conventions.md
 ## Phase flow
 
 ```text
-0 Constitution → 1 Specify → 1.5 Clarify (if OQs) → 2 Plan → 3 Test Plan
+Brief (FEATURE-BRIEF) → 0 Constitution → 0.5 Discovery (user-facing)
+→ 1 Specify → 1.5 Clarify (OQs + packs) → 2 Plan → 3 Test Plan
 → 4 Tasks → 5 Implement → 5.5 Verify → 6 Review → 7 Feedback
 ```
 

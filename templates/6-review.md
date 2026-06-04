@@ -60,6 +60,19 @@ Rollback: ✅ / ❌ · Assumptions: _ verified, _ unverified
 - Would do differently:
 - Tech debt:
 
+## G. Product & UX feel
+
+| Item | Tag | Notes |
+|------|-----|-------|
+| User Moments from spec reflected in UI | | |
+| P0 visible on 390×844 without scroll | | |
+| Hero metric per card; no competing sizes | | |
+| Semantic color on status (green/amber/red) | | |
+| Context line under non-obvious metrics | | |
+| Empty states with tone (not bare "No data") | | |
+| Decision surfaces show human benefit copy | | |
+| Feedback loop closed (projected/paid/pending or A vs B) | | |
+
 ## Verdict
 
 - [ ] GREEN — merge ready

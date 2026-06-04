@@ -1,6 +1,6 @@
 # SDD+SDT Conventions (Canonical)
 
-> SDD+SDT v2 — 2026-05-20 · [github/spec-kit](https://github.com/github/spec-kit)  
+> SDD+SDT v2.2 — 2026-06-04 · [github/spec-kit](https://github.com/github/spec-kit)  
 > When this file conflicts with user-facing guides, **this file wins** for agent behavior.  
 > Adoption detail: [reference.md](./reference.md)
 
@@ -21,6 +21,7 @@
 | `current` | Name | Artifact | Skill |
 |-----------|------|----------|-------|
 | 0 | constitution | `constitution.md` (repo root) | `sdd-constitution` |
+| 0.5 | discovery | `0-discovery.md` | `sdd-discovery` |
 | 1 | specify | `1-spec.md` | `sdd-specify` |
 | 1.5 | clarify | updates `1-spec.md` | `sdd-clarify` |
 | 2 | plan | `2-plan.md` (+ optional `2-*`) | `sdd-plan` |
@@ -36,6 +37,37 @@
 **Clarify gate:** if `_ids.yaml` has unresolved `open_questions`, set `phase.current: 1.5` / `phase.name: clarify` and run `/sdd-clarify` before spec sign-off.
 
 **Verify → review:** `/sdd-review` requires completed `/sdd-verify` (no separate `sign_offs.verify` in `_state.yaml`).
+
+## Discovery gate (v2.2)
+
+| Situation | `0-discovery.md` | Sign-off `discovery` |
+|-----------|------------------|----------------------|
+| **User-facing** (any `size_class` XS–M) | **Required** | Before spec sign-off |
+| **M+** user-facing | Required | Before spec sign-off |
+| Fix / refactor / migration sin UX | Skip | Journal: `discovery_skipped` + reason |
+| Cálculo interno sin UI | Skip | Same |
+
+Skip only with explicit user approval. See [PRODUCT-UX-FLOW.md](./PRODUCT-UX-FLOW.md).
+
+## Feature brief & context manifest (v2.2)
+
+- **Brief:** [FEATURE-BRIEF.md](./FEATURE-BRIEF.md) — ≥6/8 campos obligatorios antes de discovery/specify; si no, agente usa **AskQuestion** (no rellena huecos).
+- **Context manifest:** opcional `specs/<slug>/CONTEXT.md` (≤20 líneas, paths por fase). El agente lo lee en bootstrap además de `_state.yaml`.
+
+## Clarify packs (phase 1.5, v2.2)
+
+Además de `open_questions`, aplicar packs **una pregunta a la vez** cuando el brief o discovery dejen huecos:
+
+| Pack | Cuándo | Ejemplos |
+|------|--------|----------|
+| **UX** | Pantallas, dashboard, copy | P0 fold, empty state, héroe por card |
+| **Domain** | Reglas de negocio, finanzas, legal | “Hoy” timezone, redondeo, definición de liquidez |
+| **Data** | Persistencia, schema | Migración, rollback localStorage/DB |
+| **Security** | Inputs, auth, PII | Authz endpoints, datos en logs/tests |
+
+## Constitution-driven tests (v2.2)
+
+En fase 3, si el spec no tiene AC de seguridad pero el plan toca persistencia, APIs o formularios: añadir TC desde `constitution.md` (Security + Testing Policy). Documentar en matriz con nota `constitution-driven`.
 
 ## Modes
 
@@ -62,6 +94,8 @@ specs/
     ├── _state.yaml            # hot state ≤50 lines
     ├── _ids.yaml              # AC / TC / task / ADR / OQ / assumptions
     ├── _journal.yaml          # append-only events (no `note` field)
+    ├── 0-discovery.md         # required user-facing; optional solo fix/refactor
+    ├── CONTEXT.md             # optional ≤20 lines — paths to read per phase
     ├── 1-spec.md
     ├── 2-plan.md
     ├── 2-contracts/           # optional
@@ -101,6 +135,7 @@ phase:
 
 sign_offs:
   constitution: { approved: false }
+  discovery: { approved: false }   # required M+ user-facing; optional XS/S
   spec: { approved: false }
   plan: { approved: false }
   test_plan: { approved: false }

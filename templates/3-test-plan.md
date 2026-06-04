@@ -12,6 +12,18 @@
 |----|------------------|------------|
 | AC-1.1 | | |
 
+## Product Challenge Log
+
+> UX/adoption challenges — not formula correctness.
+
+| ID | Challenge | Spec answer | Resolved? |
+|----|-----------|-------------|-----------|
+| PC-1 | ¿El usuario sabe qué hacer en 30s sin tutorial? | | |
+| PC-2 | ¿Por qué abriría esto mañana? (habit features) | | |
+| PC-3 | ¿Comparación/beneficio visible en decisiones? | | |
+| PC-4 | ¿Empty state comunica tono (no "Sin datos" seco)? | | |
+| PC-5 | ¿Duplica dashboard sin loop nuevo? | | |
+
 ## Traceability Matrix
 
 | AC ID | Unit | Integration | E2E |

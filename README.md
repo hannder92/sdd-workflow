@@ -28,7 +28,7 @@ Most AI-assisted development today is **vibe coding** — prompt, generate, hope
 ## The Flow
 
 ```text
-0. Constitution → 1. Specify → 1.5 Clarify → 2. Plan → 3. Test Plan
+0. Constitution → 0.5 Discovery → 1. Specify → 1.5 Clarify → 2. Plan → 3. Test Plan
 → 4. Tasks → 5. Implement → 5.5 Verify → 6. Review → 7. Feedback
      ↓ sign-off at each gate
 ```
@@ -88,6 +88,8 @@ specs/
     ├── _state.yaml                  # hot state (≤50 lines)
     ├── _ids.yaml                    # AC / TC / task / ADR / OQ / assumptions
     ├── _journal.yaml                # append-only event log
+    ├── 0-discovery.md               # Product/UX discovery (user-facing)
+    ├── CONTEXT.md                   # optional — paths to read per phase
     ├── 1-spec.md                    # Functional spec (WHAT)
     ├── 2-plan.md                    # Technical plan (HOW)
     ├── 3-test-plan.md               # Test strategy (SDT)
@@ -159,7 +161,10 @@ See [examples/README.md](examples/README.md) for more details.
 | **[docs/QUICKSTART.md](docs/QUICKSTART.md)** | **One-page cheat sheet — start here** |
 | [docs/GUIDE.md](docs/GUIDE.md) | Full methodology guide (phases, gates, anti-patterns) |
 | [docs/conventions.md](docs/conventions.md) | Canonical conventions (IDs, formats, state files) |
+| [docs/FEATURE-BRIEF.md](docs/FEATURE-BRIEF.md) | Intake template before `/sdd-start` |
+| [docs/PRODUCT-UX-FLOW.md](docs/PRODUCT-UX-FLOW.md) | Discovery, Product Challenge, review §G |
 | [docs/commands.md](docs/commands.md) | Command reference for AI agent skills |
+| [docs/SKILLS-INSTALL.md](docs/SKILLS-INSTALL.md) | Install agent skills locally |
 | [templates/](templates/) | Copy-paste templates for all artifacts |
 
 ---
@@ -182,6 +187,7 @@ SDD+SDT works with AI coding agents (Claude, Cursor, Copilot). Use **slash notat
 | Command | Phase | Output |
 |---------|-------|--------|
 | `/sdd-constitution` | 0 | `constitution.md` |
+| `/sdd-discovery` | 0.5 | `0-discovery.md` |
 | `/sdd-specify` | 1 | `1-spec.md` (Given/When/Then AC tables) |
 | `/sdd-clarify` | 1.5 | Q&A → spec |
 | `/sdd-plan` | 2 | `2-plan.md` |
@@ -238,4 +244,4 @@ Building production systems with AI-assisted Spec-Driven Development.
 
 MIT — see [LICENSE](LICENSE).
 
-Based on [github/spec-kit](https://github.com/github/spec-kit) · SDD+SDT v2.1 · 2026
+Based on [github/spec-kit](https://github.com/github/spec-kit) · SDD+SDT v2.2 · 2026

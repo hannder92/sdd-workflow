@@ -14,6 +14,26 @@
 |-----------|----------------|-------|--------|
 | | | domain/app/infra | AC- |
 
+### Moment → component map (user-facing)
+
+| User Moment | UI block | Covers |
+|-------------|----------|--------|
+| UM-1 | | AC- |
+
+## Existing assets & reuse
+
+| Existing module / store / util | Reuse / extend / replace | Notes |
+|-------------------------------|--------------------------|-------|
+| | | |
+
+## Security & privacy
+
+| Surface | Threat / concern | Mitigation | TC ref |
+|---------|------------------|------------|--------|
+| Inputs | Injection, XSS | Validation, encoding | |
+| Persistence | Data loss on migration | Schema version + rollback steps | |
+| Logs / tests | PII leakage | Fixtures anonymized | |
+
 ## Data Model
 
 ## Contracts

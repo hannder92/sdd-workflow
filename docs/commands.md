@@ -17,8 +17,9 @@ Commands for AI coding agents. Read `_state.yaml` first. End with self-check + `
 | Command | Output | When |
 |---------|--------|------|
 | `/sdd-constitution [--update]` | `constitution.md` | Once / amend |
+| `/sdd-discovery` | `0-discovery.md` | User-facing features (see FEATURE-BRIEF) |
 | `/sdd-specify` | `1-spec.md` (AC tables required) | Phase 1 |
-| `/sdd-clarify` | Q&A → spec | OQs before sign-off |
+| `/sdd-clarify` | Q&A → spec + clarify packs (UX/Domain/Data/Security) | OQs or brief &lt;6/8 |
 | `/sdd-plan` | `2-plan.md` + assumptions | Spec approved |
 | `/sdt-test-plan` | `3-test-plan.md` + challenge log | Plan approved |
 | `/sdd-tasks` | `4-tasks.md` (4 standard phases) | Test plan approved |

@@ -7,12 +7,13 @@ feature:
   size_class: S
 
 phase:
-  current: 1
-  name: specify
+  current: 0.5
+  name: discovery
   blocked: false
 
 sign_offs:
   constitution: { approved: false }
+  discovery: { approved: false }
   spec: { approved: false }
   plan: { approved: false }
   test_plan: { approved: false }
@@ -21,6 +22,7 @@ sign_offs:
 
 artifacts:
   constitution: constitution.md
+  discovery: specs/YYYYMMDD-feature-slug/0-discovery.md
   spec: specs/YYYYMMDD-feature-slug/1-spec.md
   plan: null
   test_plan: null
