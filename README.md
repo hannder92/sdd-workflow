@@ -28,8 +28,9 @@ Most AI-assisted development today is **vibe coding** — prompt, generate, hope
 ## The Flow
 
 ```text
-0. Constitution → 0.5 Discovery → 1. Specify → 1.5 Clarify → 2. Plan → 3. Test Plan
-→ 4. Tasks → 5. Implement → 5.5 Verify → 6. Review → 7. Feedback
+[Greenfield] /project-planning → Proceed? → SDD flow below
+[Feature]    0. Constitution → 0.5 Discovery → 1. Specify → 1.5 Clarify → 2. Plan → 3. Test Plan
+             → 4. Tasks → 5. Implement → 5.5 Verify → 6. Review → 7. Feedback
      ↓ sign-off at each gate
 ```
 
@@ -159,6 +160,7 @@ See [examples/README.md](examples/README.md) for more details.
 | Document | Description |
 |----------|-------------|
 | **[docs/QUICKSTART.md](docs/QUICKSTART.md)** | **One-page cheat sheet — start here** |
+| [docs/PROJECT-PLANNING.md](docs/PROJECT-PLANNING.md) | Greenfield SaaS planning before SDD (v2.3) |
 | [docs/GUIDE.md](docs/GUIDE.md) | Full methodology guide (phases, gates, anti-patterns) |
 | [docs/conventions.md](docs/conventions.md) | Canonical conventions (IDs, formats, state files) |
 | [docs/FEATURE-BRIEF.md](docs/FEATURE-BRIEF.md) | Intake template before `/sdd-start` |
@@ -177,10 +179,23 @@ SDD+SDT works with AI coding agents (Claude, Cursor, Copilot). Use **slash notat
 
 | Situation | Command |
 |-----------|---------|
+| **New SaaS product idea** | `/project-planning "idea"` → validate → `/sdd-start` on Proceed |
+| Quick idea validation | `/project-planning --quick "idea"` |
 | Standard feature | `/sdd-start` → phased skills + sign-offs |
 | XS/S quick bootstrap | `/sdd-fast` → `/sdd-signoff spec` → `/sdd-plan` |
 | XS/S end-to-end (solo) | `/sdd-go` or `/sdd-go --auto-approve` |
 | Resume implementation | `/sdd-implement --resume` |
+
+### Project planning sub-skills (greenfield)
+
+| Command | Domain |
+|---------|--------|
+| `/project-planning-product` | Business, validation, MVP, roadmap |
+| `/project-planning-ux` | UX, UI, PRD |
+| `/project-planning-engineering` | Architecture, API, DB, DevOps |
+| `/project-planning-ai` | AI & agents |
+
+Handoff: `/sdd-specify --from-prd docs/plans/{slug}/06-prd.md` — see [docs/PROJECT-PLANNING.md](docs/PROJECT-PLANNING.md).
 
 ### Phase commands
 
@@ -244,4 +259,4 @@ Building production systems with AI-assisted Spec-Driven Development.
 
 MIT — see [LICENSE](LICENSE).
 
-Based on [github/spec-kit](https://github.com/github/spec-kit) · SDD+SDT v2.2 · 2026
+Based on [github/spec-kit](https://github.com/github/spec-kit) · SDD+SDT v2.3 · 2026

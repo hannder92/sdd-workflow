@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.3 — 2026-06-04
+
+### Added
+
+- **Project Planning** — greenfield SaaS layer before SDD (`/project-planning`)
+- Domain sub-skills: `project-planning-product`, `-ux`, `-engineering`, `-ai`
+- `docs/PROJECT-PLANNING.md` — handoff guide planning → SDD
+- `/sdd-specify --from-prd` — import functional PRD from `06-prd.md`
+
+### Changed
+
+- Entry points: greenfield ideas → `/project-planning` before `/sdd-start`
+- `sdd-discovery`: distinguishes greenfield vs per-feature discovery; import from planning pack
+- `SKILLS-INSTALL.md`: documents project-planning skill family
+
+### Docs
+
+- Notion guía: sección v2.3 (project-planning + handoff)
+- README, QUICKSTART, commands.md updated
+
 ## v2.2 — 2026-06-04
 
 ### Added

@@ -8,6 +8,8 @@ One-page cheat sheet. Canonical behavior: [docs/conventions.md](./conventions.md
 
 | Situation | Command |
 |-----------|---------|
+| **New SaaS product idea** | `/project-planning "idea"` → Proceed? → `/sdd-start` |
+| Quick idea validation | `/project-planning --quick "idea"` |
 | New standard feature | `/sdd-start` → phased skills + sign-offs |
 | XS/S quick bootstrap | `/sdd-fast` → `/sdd-signoff spec` → `/sdd-plan` |
 | XS/S end-to-end (solo) | `/sdd-go` or `/sdd-go --auto-approve` |
@@ -18,7 +20,8 @@ One-page cheat sheet. Canonical behavior: [docs/conventions.md](./conventions.md
 ## Phase flow
 
 ```text
-Brief (FEATURE-BRIEF) → 0 Constitution → 0.5 Discovery (user-facing)
+[Greenfield] /project-planning → Proceed? → Brief (FEATURE-BRIEF) → …
+[Feature]    Brief → 0 Constitution → 0.5 Discovery (user-facing)
 → 1 Specify → 1.5 Clarify (OQs + packs) → 2 Plan → 3 Test Plan
 → 4 Tasks → 5 Implement → 5.5 Verify → 6 Review → 7 Feedback
 ```
@@ -99,4 +102,4 @@ Validate before spec sign-off: `/sdd-check --strict`
 
 Copy from [templates/](./templates/) into `specs/<slug>/`.
 
-*SDD+SDT v2.1 · [github.com/hannder92/sdd-workflow](https://github.com/hannder92/sdd-workflow)*
+*SDD+SDT v2.3 · [github.com/hannder92/sdd-workflow](https://github.com/hannder92/sdd-workflow)*

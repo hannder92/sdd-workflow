@@ -8,9 +8,27 @@ Commands for AI coding agents. Read `_state.yaml` first. End with self-check + `
 
 | Command | When |
 |---------|------|
-| `/sdd-start` | Standard new feature |
+| `/project-planning "idea"` | **New SaaS product idea** (greenfield) — before SDD |
+| `/project-planning --quick "idea"` | Quick validation only (phases 0–3 + verdict) |
+| `/sdd-start` | Standard new feature (after planning Proceed, or existing product) |
 | `/sdd-fast` | XS/S bootstrap + canonical spec skeleton |
 | `/sdd-go [--auto-approve]` | XS/S end-to-end solo |
+
+## Project planning (greenfield — v2.3)
+
+Skills in `~/.agents/skills/project-planning*/`. Output: `docs/plans/{slug}/`.
+
+| Command | Phases | Sub-skill |
+|---------|--------|-----------|
+| `/project-planning` | 0–18 (orchestrator) | all |
+| `/project-planning-product` | 0–3, 7–8, 16–18 | product & business |
+| `/project-planning-ux` | 4–6 | UX, UI, PRD |
+| `/project-planning-engineering` | 9–14 | architecture → DevOps |
+| `/project-planning-ai` | 15 | AI & agents |
+
+**Handoff:** Proceed → `/sdd-start` → `/sdd-specify --from-prd docs/plans/{slug}/06-prd.md`
+
+See [PROJECT-PLANNING.md](./PROJECT-PLANNING.md).
 
 ## Core commands
 
@@ -19,6 +37,7 @@ Commands for AI coding agents. Read `_state.yaml` first. End with self-check + `
 | `/sdd-constitution [--update]` | `constitution.md` | Once / amend |
 | `/sdd-discovery` | `0-discovery.md` | User-facing features (see FEATURE-BRIEF) |
 | `/sdd-specify` | `1-spec.md` (AC tables required) | Phase 1 |
+| `/sdd-specify --from-prd <path>` | `1-spec.md` from planning `06-prd.md` | After `/project-planning` |
 | `/sdd-clarify` | Q&A → spec + clarify packs (UX/Domain/Data/Security) | OQs or brief &lt;6/8 |
 | `/sdd-plan` | `2-plan.md` + assumptions | Spec approved |
 | `/sdt-test-plan` | `3-test-plan.md` + challenge log | Plan approved |

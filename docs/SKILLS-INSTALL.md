@@ -17,7 +17,12 @@ Copia las skills desde tu backup o clona el paquete de skills que mantengas junt
 
 ```text
 ~/.agents/skills/
-├── sdd-workflow/SKILL.md      # orquestador
+├── project-planning/              # greenfield orchestrator (v2.3)
+├── project-planning-product/
+├── project-planning-ux/
+├── project-planning-engineering/
+├── project-planning-ai/
+├── sdd-workflow/SKILL.md          # orquestador SDD
 ├── sdd-common/
 │   ├── conventions.md         # canónico (sincronizar con docs/conventions.md)
 │   ├── reference.md
@@ -43,6 +48,8 @@ Copia las skills desde tu backup o clona el paquete de skills que mantengas junt
 └── sdd-constitution/
 ```
 
+Cursor commands: `~/.cursor/commands/project-planning*.md` and `sdd-*.md`.
+
 Tras actualizar `hannder92/sdd-workflow` en GitHub:
 
 ```bash
@@ -55,10 +62,12 @@ curl -sL https://raw.githubusercontent.com/hannder92/sdd-workflow/master/docs/co
 
 ## Comandos en Cursor
 
-Usa **slash notation** en el chat: `/sdd-start`, `/sdd-discovery`, `/sdd-specify`, …
+Usa **slash notation** en el chat: `/project-planning`, `/sdd-start`, `/sdd-discovery`, `/sdd-specify`, …
+
+Guía greenfield: [docs/PROJECT-PLANNING.md](./PROJECT-PLANNING.md)
 
 Reglas de proyecto (opcional): `.cursor/rules/sdd-project.mdc` con enlace a `docs/PRODUCT-UX-FLOW.md` y `specs/.active`.
 
 ## Versión
 
-Alinea `docs/conventions.md` (repo) con `sdd-common/conventions.md` (skills). Versión actual: **v2.2**.
+Alinea `docs/conventions.md` (repo) con `sdd-common/conventions.md` (skills). Versión actual: **v2.3**.

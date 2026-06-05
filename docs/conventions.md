@@ -1,6 +1,6 @@
 # SDD+SDT Conventions (Canonical)
 
-> SDD+SDT v2.2 — 2026-06-04 · [github/spec-kit](https://github.com/github/spec-kit)  
+> SDD+SDT v2.3 — 2026-06-04 · [github/spec-kit](https://github.com/github/spec-kit)  
 > When this file conflicts with user-facing guides, **this file wins** for agent behavior.  
 > Adoption detail: [reference.md](./reference.md)
 
@@ -48,6 +48,19 @@
 | Cálculo interno sin UI | Skip | Same |
 
 Skip only with explicit user approval. See [PRODUCT-UX-FLOW.md](./PRODUCT-UX-FLOW.md).
+
+### Greenfield vs feature discovery (v2.3)
+
+| Context | Use |
+|---------|-----|
+| **New SaaS product idea** (no existing product/repo) | `/project-planning` → artifacts in `docs/plans/{slug}/` |
+| **Feature inside existing product** | `/sdd-discovery` → `0-discovery.md` in `specs/{slug}/` |
+
+When `docs/plans/{slug}/04-ux-experience.md` exists, `sdd-discovery` **imports** User Moments and UI Intent — refines for feature scope; journal `discovery_from_planning`.
+
+### PRD import (v2.3)
+
+`/sdd-specify --from-prd docs/plans/{slug}/06-prd.md` — maps `FR-N` to user stories and Given/When/Then AC tables. See [PROJECT-PLANNING.md](./PROJECT-PLANNING.md).
 
 ## Feature brief & context manifest (v2.2)
 
